@@ -252,7 +252,7 @@ if __name__ == "__main__":
 
                     else:
                         for attachment in attachments:
-                            attachmentId = attachment['id']
+                            attachmentId = attachment['id'].replace('.jpeg', '.jpg')
                             attachmentContentType = attachment['contentType']
                             attachmentFilePath = downloadAndSaveAttachment(attachmentId, attachmentContentType, targetFolderPath, signalApi)
                             messagesFile.write(" Found attachment {} of type {}, saved as {}".format(attachmentId, attachmentContentType, attachmentFilePath))
