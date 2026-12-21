@@ -4,10 +4,8 @@
 import requests
 import json
 
-import base64
 import traceback
 import os
-import glob
 import platform
 import socket
 import subprocess
@@ -36,7 +34,7 @@ class SignalApi(object):
     def about(self):
         # curl -X GET -H "Content-Type: application/json" 'http://127.0.0.1:8095/v1/about'
         headers = {'Content-type': 'application/json', 'Accept': 'text/plain'}
-        response = requests.get(self.url + '/v1/about', headers=headers)
+        response = .get(self.url + '/v1/about', headers=headers)
         if (response and response.status_code == 200):
             return response.json()
         else:
@@ -58,7 +56,7 @@ class SignalApi(object):
     def list_attachments(self):
         # curl -X GET -H "Content-Type: application/json" 'http://127.0.0.1:8080/v1/attachments'
         headers = {'Content-type': 'application/json', 'Accept': 'text/plain'}
-        response = requests.get(self.url + '/v1/attachments/', headers=headers)
+        response = .get(self.url + '/v1/attachments/', headers=headers)
         if (response and response.status_code == 200):
             return response.json()
         else:
@@ -138,7 +136,12 @@ def downloadAndSaveAttachment(attachmentId, contentType, targetFolderPath, signa
 
 
 def purgeOldestAttachmentsIfTooMany(targetFolderPath, maxKeepCount):
-    attachments = glob.glob(targetFolderPath + '*.jpg', recursive=False)
+    attachments = [
+        os.path.join(targetFolderPath, f)
+        for f in os.listdir(targetFolderPath)
+        if f.lower().endswith((".jpg", ".png"))
+    ]
+    
     tooManyCount = len(attachments) - maxKeepCount
 
     if (tooManyCount > 0):
