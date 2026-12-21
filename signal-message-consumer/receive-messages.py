@@ -34,7 +34,7 @@ class SignalApi(object):
     def about(self):
         # curl -X GET -H "Content-Type: application/json" 'http://127.0.0.1:8095/v1/about'
         headers = {'Content-type': 'application/json', 'Accept': 'text/plain'}
-        response = .get(self.url + '/v1/about', headers=headers)
+        response = requests.get(self.url + '/v1/about', headers=headers)
         if (response and response.status_code == 200):
             return response.json()
         else:
@@ -56,7 +56,7 @@ class SignalApi(object):
     def list_attachments(self):
         # curl -X GET -H "Content-Type: application/json" 'http://127.0.0.1:8080/v1/attachments'
         headers = {'Content-type': 'application/json', 'Accept': 'text/plain'}
-        response = .get(self.url + '/v1/attachments/', headers=headers)
+        response = requests.get(self.url + '/v1/attachments/', headers=headers)
         if (response and response.status_code == 200):
             return response.json()
         else:
